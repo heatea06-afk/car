@@ -717,3 +717,5 @@ $('play').addEventListener('click',()=>{if(running){stop();return}if(!valid()){n
 function loop(t){raf=requestAnimationFrame(loop);const delta=Math.min(.05,(t-(last||t))/1000);last=t;if(running){for(const p of particles){p.x+=p.vx*delta;p.y+=p.vy*delta;p.life-=delta}particles=particles.filter(p=>p.life>0).slice(-200);acc+=delta*speedFactor;let steps=0;while(acc>=DT&&steps<240){simulate(DT);acc-=DT;steps++}if(steps===240&&acc>=DT)acc=0;if(t-flashStart>1100)$('flash').style.display='none';else if(generation){$('flash').style.opacity=String(Math.min(1,(1100-(t-flashStart))/300))}}draw()}resize();requestAnimationFrame(loop);
 })();
 </script></body></html>
+
+
